@@ -46,9 +46,9 @@ binding = "AI"
 # When deploying via Cloudflare Dashboard (GitHub integration), you can also bind
 # a KV namespace named `BOT_KV` in Worker Settings -> Bindings.
 # ------------------------------------------------------------------------------
-# [[kv_namespaces]]
-# binding = "BOT_KV"
-# id = "YOUR_KV_NAMESPACE_ID"
+[[kv_namespaces]]
+binding = "OCR_TG_BOT_KV"
+id = "82f1e432d4e04fd6804535a5c9443646"
 
 # ------------------------------------------------------------------------------
 # Secrets (NEVER put these in wrangler.toml — set them via `wrangler secret put`

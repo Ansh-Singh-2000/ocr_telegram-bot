@@ -14,14 +14,19 @@ function getMonthUtc() {
   return new Date().toISOString().slice(0, 7);
 }
 
+function getKv(env) {
+  return env?.OCR_TG_BOT_KV || env?.BOT_KV || null;
+}
+
 /**
  * Read a JSON value from KV (if bound) or in-memory Map.
  * @param {object} env
  * @param {string} key
  */
 async function getJson(env, key) {
-  if (env?.BOT_KV) {
-    const raw = await env.BOT_KV.get(key);
+  const kv = getKv(env);
+  if (kv) {
+    const raw = await kv.get(key);
     if (!raw) return null;
     try {
       return JSON.parse(raw);
@@ -46,9 +51,10 @@ async function getJson(env, key) {
  * @param {number} [ttlSeconds]
  */
 async function putJson(env, key, value, ttlSeconds) {
-  if (env?.BOT_KV) {
+  const kv = getKv(env);
+  if (kv) {
     const opts = ttlSeconds ? { expirationTtl: ttlSeconds } : undefined;
-    await env.BOT_KV.put(key, JSON.stringify(value), opts);
+    await kv.put(key, JSON.stringify(value), opts);
     return;
   }
   memoryStore.set(key, {
@@ -62,7 +68,7 @@ async function putJson(env, key, value, ttlSeconds) {
  * @returns {boolean}
  */
 export function hasPersistentStorage(env) {
-  return Boolean(env?.BOT_KV);
+  return Boolean(getKv(env));
 }
 
 /**
