@@ -1,0 +1,13 @@
+# Copy this file to `.dev.vars` for local testing with `npx wrangler dev`
+# `.dev.vars` is gitignored and never committed.
+
+TELEGRAM_BOT_TOKEN=123456789:YOUR_TELEGRAM_BOT_TOKEN
+TELEGRAM_WEBHOOK_SECRET=my_local_dev_secret_token_123
+
+# Optional shared API keys (users can also enter their own keys inside Telegram via /setkey)
+# OCR_SPACE_API_KEY=your_ocr_space_key
+# GROQ_API_KEY=your_groq_api_key
+# LLAMAPARSE_API_KEY=your_llamaparse_key
+
+# Optional access control (comma-separated Telegram user IDs)
+# ALLOWED_USER_IDS=123456789

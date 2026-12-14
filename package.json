@@ -1,0 +1,26 @@
+{
+  "name": "ocr-telegram-bot",
+  "version": "1.0.0",
+  "description": "Serverless Telegram OCR Bot on Cloudflare Workers with user-configurable OCR providers, fallback sequences, and BYO API keys.",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:poll": "node scripts/dev-poll.mjs",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "ocr",
+    "cloudflare-workers",
+    "gemini",
+    "ocr-space",
+    "workers-ai"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

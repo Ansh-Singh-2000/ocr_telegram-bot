@@ -1,0 +1,61 @@
+# Cloudflare Workers configuration for Serverless Telegram OCR Bot
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "ocr-telegram-bot"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Non-secret environment variables (safe to commit)
+[vars]
+# Default OCR fallback sequence used for new users who haven't picked one yet.
+# Valid OCR provider IDs: workers_ai, ocrspace, llamaparse
+DEFAULT_OCR_SEQUENCE = "workers_ai,ocrspace"
+
+# Whether users can fall back to the bot owner's Worker secrets if they haven't entered their own API key.
+# Set to "false" to require every user to supply their own external API keys via /setkey.
+ALLOW_SHARED_KEYS = "true"
+
+# Max free-tier requests per user per UTC day when using built-in Workers AI or shared bot keys.
+# Users who add their own API key via /setkey bypass this limit. Set to "0" for unlimited.
+FREE_DAILY_LIMIT = "3"
+
+# Optional: Comma-separated Telegram user IDs allowed to use the bot (leave empty for public access).
+# ALLOWED_USER_IDS = "123456789,987654321"
+
+# Optional: Cloudflare Workers AI model ID for the `workers_ai` provider.
+# Check current catalog: https://developers.cloudflare.com/workers-ai/models/
+WORKERS_AI_MODEL = "@cf/meta/llama-3.2-11b-vision-instruct"
+
+# Optional: Default Groq model ID for AI post-processing (reply-to-edit, cleanup, translate).
+GROQ_MODEL = "openai/gpt-oss-20b"
+
+# ------------------------------------------------------------------------------
+# Cloudflare Workers AI Binding (Zero external API key needed!)
+# Uncomment or keep enabled if you want the `workers_ai` provider available.
+# ------------------------------------------------------------------------------
+[ai]
+binding = "AI"
+
+# ------------------------------------------------------------------------------
+# Cloudflare KV Namespace Binding (Recommended for persisting user settings)
+# Stores each user's chosen OCR provider/sequence, custom API keys, and daily rate-limit flags.
+#
+# To create a KV namespace:
+#   npx wrangler kv namespace create BOT_KV
+# Then replace the `id` below with the ID returned by Wrangler.
+# When deploying via Cloudflare Dashboard (GitHub integration), you can also bind
+# a KV namespace named `BOT_KV` in Worker Settings -> Bindings.
+# ------------------------------------------------------------------------------
+# [[kv_namespaces]]
+# binding = "BOT_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# ------------------------------------------------------------------------------
+# Secrets (NEVER put these in wrangler.toml — set them via `wrangler secret put`
+# or Cloudflare Dashboard -> Worker Settings -> Variables and Secrets):
+#   - TELEGRAM_BOT_TOKEN        (Required) From @BotFather
+#   - TELEGRAM_WEBHOOK_SECRET   (Required) Any random string you choose for webhook verification
+#   - OCR_SPACE_API_KEY         (Optional) Shared default key if ALLOW_SHARED_KEYS="true"
+#   - GROQ_API_KEY              (Optional) Shared Groq key for AI chores if ALLOW_SHARED_KEYS="true"
+#   - LLAMAPARSE_API_KEY        (Optional) Shared default key if ALLOW_SHARED_KEYS="true"
+# ------------------------------------------------------------------------------
